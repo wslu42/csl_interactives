@@ -16,6 +16,6 @@
 
 ## 桌遊輔助工具
 
-- `games/tetris-dealer/`：Tetris 桌遊發牌器（v1.2.1）。2–4 玩家單排 HOLD / MINOS / READY、主次分明的 NEXT / PLAY NOW、底部同排狀態燈與下一輪。修正 SVG 預覽溢出，窄版手機使用雙欄玩家區以保留觸控空間。NEXT / PLAY、下一輪、復原、新局、7-Bag 或完全隨機、可設定有限牌堆及本機進度保存。預設 Physical Deck 固定 28 張、七種各四張一起洗牌；2025 版官方總牌數已確認，個別分布尚待實物核對。7-Bag 與完全隨機仍可選擇不限或自訂牌數。既有儲存局保留原模式，可在設定切換後 Reset。
+- `games/tetris-dealer/`：Tetris 桌遊發牌器（v1.2.2）。2–4 玩家單排 HOLD / MINOS / READY、主次分明的 NEXT / PLAY NOW、底部同排狀態燈與下一輪。修正 SVG 預覽溢出，窄版手機使用雙欄玩家區以保留觸控空間。NEXT / PLAY、下一輪、復原、新局、7-Bag 或完全隨機、可設定有限牌堆及本機進度保存。預設 Physical Deck 固定 28 張、七種各四張一起洗牌；2025 版官方總牌數已確認，個別分布尚待實物核對。7-Bag 與完全隨機仍可選擇不限或自訂牌數。既有儲存局保留原模式與進度；每次載入，新局設定預設 Physical Deck／28 張，Reset 套用新局設定。
 
 Tetris HOLD 狀態：EMPTY → HOLD（保留本輪方塊）→ USE（取出並標記 USED）；暫採每局一次，不允許重複保留。HOLD / USE 並排，READY 獨立下一列。舊存檔與 Undo 快照會保留既有 HOLD、MINOS、READY 狀態。

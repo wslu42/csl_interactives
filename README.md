@@ -16,4 +16,4 @@
 
 ## 桌遊輔助工具
 
-- `games/tetris-dealer/`：Tetris 桌遊發牌器（v1.0.0）。NEXT / PLAY、下一輪、復原、新局、7-Bag 或完全隨機、可設定有限牌堆及本機進度保存。實體牌堆組成尚未確認；預設 7-Bag 不宣稱等同官方牌堆。
+- `games/tetris-dealer/`：Tetris 桌遊發牌器（v1.1.0）。2–4 玩家單排 HOLD / MINOS / READY、主次分明的 NEXT / PLAY NOW、底部同排狀態燈與下一輪。NEXT / PLAY、下一輪、復原、新局、7-Bag 或完全隨機、可設定有限牌堆及本機進度保存。實體牌堆組成尚未確認；預設 7-Bag 不宣稱等同官方牌堆。

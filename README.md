@@ -6,7 +6,7 @@
 
 ## 課程資源
 
-- [小黑熊的故事｜有聲互動繪本](games/csl2-black-bear-story/)：CSL2 故事閱讀，17 張 16:9 圖片與 17 段真人 MP3 配音，支援點擊／鍵盤翻頁、逐頁播放和全螢幕閱讀。可見版本：**v1.0.0**。
+- [小黑熊的故事｜有聲互動繪本](games/csl2-black-bear-story/)：CSL2 故事閱讀，17 張 16:9 圖片與 17 段真人 MP3 配音，支援點擊／鍵盤翻頁、逐頁播放和手機橫向沉浸閱讀（iOS 瀏覽器介面可能仍顯示）。可見版本：**v1.1.0**。
   - 入口：`games/csl2-black-bear-story/index.html`
   - 圖片：`games/csl2-black-bear-story/images/image_01.jpg` 至 `image_17.jpg`
   - 配音：`games/csl2-black-bear-story/Audio/csl2_black_bear_story-0001.mp3` 至 `-0017.mp3`

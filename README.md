@@ -12,6 +12,11 @@
   - 配音：`games/csl2-black-bear-story/Audio/csl2_black_bear_story-0001.mp3` 至 `-0017.mp3`
   - 使用相對路徑，可在 GitHub Pages 的 repository 子路徑中執行；更換單頁圖片或配音可直接替換對應檔案。
   - 本活動目前為公開網站內容；發布音訊前應確認錄音者與相關家長的公開分享同意。瀏覽器可能限制非使用者操作觸發的自動播放，提供手動播放按鈕。
+- [最棒的就是你｜四頁有聲跟讀](games/csl2-you-are-the-best/)：CSL2 中文歌詞跟讀教材，四頁 16:9 版面，提供漢語拼音、英文翻譯、簡潔插圖與真人配音同步逐短句高亮。可見版本：**v1.1.0**。
+  - 入口：`games/csl2-you-are-the-best/index.html`
+  - 配音：`games/csl2-you-are-the-best/Audio/page-0001.mp3` 至 `page-0004.mp3`
+  - 支援點擊句子從該位置播放、翻頁、重聽及手機橫向沉浸閱讀。
+  - 歌詞對齊時間為初版標記，尚未進行逐字精準對齊；手機瀏覽器自動播放可能受限制。
 - 課程資料夾：Google Drive，共享教材與課堂資源。
 - 課堂簽到：Google Forms。
 

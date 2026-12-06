@@ -4,6 +4,18 @@
 
 目前活動：
 
+## 課程資源
+
+- [小黑熊的故事｜有聲互動繪本](games/csl2-black-bear-story/)：CSL2 故事閱讀，17 張 16:9 圖片與 17 段真人 MP3 配音，支援點擊／鍵盤翻頁、逐頁播放和全螢幕閱讀。可見版本：**v1.0.0**。
+  - 入口：`games/csl2-black-bear-story/index.html`
+  - 圖片：`games/csl2-black-bear-story/images/image_01.jpg` 至 `image_17.jpg`
+  - 配音：`games/csl2-black-bear-story/Audio/csl2_black_bear_story-0001.mp3` 至 `-0017.mp3`
+  - 使用相對路徑，可在 GitHub Pages 的 repository 子路徑中執行；更換單頁圖片或配音可直接替換對應檔案。
+  - 本活動目前為公開網站內容；發布音訊前應確認錄音者與相關家長的公開分享同意。瀏覽器可能限制非使用者操作觸發的自動播放，提供手動播放按鈕。
+- 課程資料夾：Google Drive，共享教材與課堂資源。
+- 課堂簽到：Google Forms。
+
+
 - `games/csl2-rolling/`：CSL2 中文轉球抽題
 - `games/csl2-sentence-challenge/`：CSL2 中文句子挑戰（v1.1.0；44 道句型題＋動態數字朗讀、七種題型；老師控制、口頭作答、無網頁計分）
 - `games/misc-falling_gifts/`：中文禮物大作戰（語音版）

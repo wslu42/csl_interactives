@@ -2,27 +2,72 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小黑熊的故事｜有聲互動繪本</title>
 <style>
-:root{font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#253650;background:#f9f6ed}*{box-sizing:border-box}body{margin:0}main{min-height:100dvh;display:flex;flex-direction:column}header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;flex-wrap:wrap}a{color:#195d96}h1{margin:0;font-size:clamp(18px,3vw,26px)}.version{font-size:12px;color:#68748b}.reader{display:grid;place-items:center;flex:1;padding:8px 14px}.page{position:relative;width:min(100%,calc((100dvh - 166px)*16/9),1300px);aspect-ratio:16/9;overflow:hidden;border-radius:14px;box-shadow:0 15px 40px #24334a30;background:#e7e8e5;touch-action:pan-y;cursor:pointer}.page img{display:block;width:100%;height:100%;object-fit:contain}.tap{position:absolute;top:0;bottom:0;width:50%;background:none;border:0;cursor:pointer}.tap.left{left:0}.tap.right{right:0}.tap:focus-visible{outline:4px solid #f8c44d;outline-offset:-4px}.controls{display:flex;justify-content:center;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 10px 20px}button.control{border:1px solid #b9c6d2;border-radius:12px;background:#fff;color:#234663;padding:11px 15px;font-size:15px;font-weight:700;cursor:pointer}button.control:disabled{opacity:.4;cursor:not-allowed}.primary{background:#206caa!important;color:white!important}.status{min-width:130px;text-align:center}.error{color:#9a2020;text-align:center;min-height:22px;font-size:13px}.tip{color:#69778a;text-align:center;font-size:13px;padding:0 12px 8px}@media(max-width:700px){.page{width:100%}.reader{padding:6px}.controls{gap:5px}button.control{padding:9px 11px}}
+:root{font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#253650;background:#f9f6ed}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;}body{overflow-x:hidden}
+main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;flex-wrap:wrap}
+a{color:#195d96}h1{margin:0;font-size:clamp(18px,3vw,26px)}.version{font-size:12px;color:#68748b}
+.reader{display:grid;place-items:center;flex:1;min-height:0;padding:8px 14px}
+.page{position:relative;width:min(100%,calc((100dvh - 166px)*16/9),1300px);aspect-ratio:16/9;overflow:hidden;border-radius:14px;box-shadow:0 15px 40px #24334a30;background:#e7e8e5;touch-action:pan-y;cursor:pointer}
+.page img{display:block;width:100%;height:100%;object-fit:contain}
+.tap{position:absolute;top:0;bottom:0;width:50%;background:none;border:0;cursor:pointer}
+.tap.left{left:0}.tap.right{right:0}.tap:focus-visible{outline:4px solid #f8c44d;outline-offset:-4px}
+.controls{display:flex;justify-content:center;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 10px 20px}
+button.control,.float-button{border:1px solid #b9c6d2;border-radius:12px;background:#fff;color:#234663;padding:11px 15px;font-size:15px;font-weight:700;cursor:pointer}
+button.control:disabled{opacity:.4;cursor:not-allowed}.primary{background:#206caa!important;color:white!important}
+.status{min-width:70px;text-align:center}.error{color:#9a2020;text-align:center;min-height:22px;font-size:13px}
+.tip{color:#69778a;text-align:center;font-size:13px;padding:0 12px 8px}
+.float-controls{display:none}.float-button{background:#182b3bd9;color:white;border:1px solid #ffffff55;padding:9px 12px;box-shadow:0 2px 8px #0005}
+@media(max-width:700px){.page{width:100%}.reader{padding:6px}.controls{gap:5px}button.control{padding:9px 11px}}
+/* iOS Safari does not reliably support element requestFullscreen(); immersive CSS works without it. */
+body.immersive{background:#101722;overflow:hidden}
+body.immersive main{height:100dvh;min-height:0;overflow:hidden}
+body.immersive header,body.immersive .tip,body.immersive .controls,body.immersive .error{display:none}
+body.immersive .reader{padding:0;width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+body.immersive .page{border-radius:0;box-shadow:none;width:min(100vw,calc(100dvh * 16 / 9));height:min(100dvh,calc(100vw * 9 / 16));aspect-ratio:16/9;flex:none;max-width:none;max-height:none}
+body.immersive .float-controls{display:flex;position:fixed;z-index:20;right:max(10px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));gap:8px;align-items:center;opacity:.78;transition:opacity .15s}
+body.immersive .float-controls:focus-within,body.immersive .float-controls:hover{opacity:1}
+body.immersive .float-count{font-size:12px;background:#182b3bd9;color:white;border-radius:12px;padding:10px 8px}
+body.immersive .float-error{position:fixed;left:12px;top:max(8px,env(safe-area-inset-top));z-index:21;background:#fff;color:#9a2020;border-radius:6px;padding:4px 8px;max-width:80vw}
+@media(prefers-reduced-motion:reduce){body.immersive .float-controls{transition:none}}
 </style></head><body><main>
-<header><a href="../../">← 返回 CSL Interactives</a><div><h1>📖 小黑熊的故事 <span class="version" aria-label="版本 v1.0.0">v1.0.0</span></h1></div><span>CSL2 · 有聲繪本</span></header>
+<header><a href="../../">← 返回 CSL Interactives</a><div><h1>📖 小黑熊的故事 <span class="version" aria-label="版本 v1.1.0">v1.1.0</span></h1></div><span>CSL2 · 有聲繪本</span></header>
 <section class="reader" aria-label="故事閱讀區"><div class="page" id="page"><img id="picture" src="images/image_01.jpg" alt="小黑熊故事第 1 頁"><button class="tap left" id="leftTap" aria-label="上一頁"></button><button class="tap right" id="rightTap" aria-label="下一頁"></button></div></section>
 <div class="tip">點右半頁繼續、左半頁返回；也可使用鍵盤左右方向鍵。</div>
-<div class="controls"><button class="control" id="prev">← 上一頁</button><span id="count" class="status" aria-live="polite">1 / 17</span><button class="control" id="next">下一頁 →</button><button class="control primary" id="play">▶ 播放配音</button><button class="control" id="fullscreen">⛶ 全螢幕</button></div>
+<div class="controls"><button class="control" id="prev">← 上一頁</button><span id="count" class="status" aria-live="polite">1 / 17</span><button class="control" id="next">下一頁 →</button><button class="control primary" id="play">▶ 播放配音</button><button class="control" id="fullscreen">⛶ 沉浸閱讀</button></div>
 <div class="error" id="error" role="status" aria-live="polite"></div>
+<div class="float-controls" aria-label="沉浸閱讀操作"><button class="float-button" id="floatPlay" aria-label="播放或暫停配音">▶ 配音</button><span class="float-count" id="floatCount">1 / 17</span><button class="float-button" id="leaveImmersive" aria-label="退出沉浸閱讀">✕ 退出</button></div><div class="float-error" id="floatError" role="status" hidden></div>
 <audio id="audio" preload="none"></audio>
 </main><script>
 'use strict';
-const total=17, picture=document.getElementById('picture'),audio=document.getElementById('audio'),count=document.getElementById('count'),error=document.getElementById('error'),play=document.getElementById('play');let current=1;
+const total=17, picture=document.getElementById('picture'),audio=document.getElementById('audio'),count=document.getElementById('count'),error=document.getElementById('error'),play=document.getElementById('play');let current=1;const floatPlay=document.getElementById("floatPlay"),floatCount=document.getElementById("floatCount"),floatError=document.getElementById("floatError");
 const pad=n=>String(n).padStart(2,'0');
-const sound=n=>'Audio/csl2_black_bear_story-'+String(n).padStart(4,'0')+'.mp3?v=1.0.0';
-function stop(){audio.pause();audio.removeAttribute('src');audio.load();play.textContent='▶ 播放配音'}
-function show(n,autoplay=false){if(n<1||n>total)return;stop();current=n;picture.src='images/image_'+pad(n)+'.jpg';picture.alt='小黑熊故事第 '+n+' 頁';count.textContent=n+' / '+total;document.getElementById('prev').disabled=n===1;document.getElementById('next').disabled=n===total;error.textContent='';if(autoplay)listen()}
-function listen(){error.textContent='';audio.src=sound(current);audio.play().then(()=>play.textContent='⏸ 暫停配音').catch(()=>{play.textContent='▶ 播放配音';error.textContent='配音無法播放。請再按一次播放，或檢查網路連線。'})}
-play.addEventListener('click',()=>{if(!audio.paused){audio.pause();play.textContent='▶ 播放配音'}else if(audio.src&&audio.currentTime>0){audio.play().then(()=>play.textContent='⏸ 暫停配音').catch(()=>error.textContent='配音播放失敗')}else listen()});
-audio.addEventListener('ended',()=>play.textContent='↻ 重聽配音');audio.addEventListener('error',()=>{error.textContent='這一頁的配音載入失敗';play.textContent='▶ 播放配音'});
-picture.addEventListener('error',()=>error.textContent='這一頁的圖片載入失敗');
+const sound=n=>'Audio/csl2_black_bear_story-'+String(n).padStart(4,'0')+'.mp3?v=1.1.0';
+function setAudioButton(label){play.textContent=label;floatPlay.textContent=label.includes('暫停')?'⏸ 配音':'▶ 配音'}
+function setError(message){error.textContent=message;floatError.textContent=message;floatError.hidden=!message}
+function stop(){audio.pause();audio.removeAttribute('src');audio.load();setAudioButton('▶ 播放配音')}
+function show(n,autoplay=false){if(n<1||n>total)return;stop();current=n;picture.src='images/image_'+pad(n)+'.jpg';picture.alt='小黑熊故事第 '+n+' 頁';count.textContent=n+' / '+total;floatCount.textContent=n+' / '+total;document.getElementById('prev').disabled=n===1;document.getElementById('next').disabled=n===total;setError('');if(autoplay)listen()}
+function listen(){setError('');audio.src=sound(current);audio.play().then(()=>setAudioButton('⏸ 暫停配音')).catch(()=>{setAudioButton('▶ 播放配音');setError('配音無法播放。請再按一次播放，或檢查網路連線。')})}
+function toggleAudio(){if(!audio.paused){audio.pause();setAudioButton('▶ 播放配音')}else if(audio.src&&audio.currentTime>0){audio.play().then(()=>setAudioButton('⏸ 暫停配音')).catch(()=>setError('配音播放失敗'))}else listen()}
+play.addEventListener('click',toggleAudio);floatPlay.addEventListener('click',toggleAudio);
+audio.addEventListener('ended',()=>setAudioButton('↻ 重聽配音'));audio.addEventListener('error',()=>{setError('這一頁的配音載入失敗');setAudioButton('▶ 播放配音')});
+picture.addEventListener('error',()=>setError('這一頁的圖片載入失敗'));
 document.getElementById('prev').onclick=()=>show(current-1,true);document.getElementById('next').onclick=()=>show(current+1,true);document.getElementById('leftTap').onclick=()=>show(current-1,true);document.getElementById('rightTap').onclick=()=>show(current+1,true);
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(current+1,true);if(e.key==='ArrowLeft')show(current-1,true)});
-document.getElementById('fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{error.textContent='此瀏覽器不支援全螢幕'})};
+const mobileLandscape=window.matchMedia('(orientation: landscape) and (max-height: 560px) and (pointer: coarse)');
+let userLeftImmersive=false;
+function setImmersive(enabled, manual=false){
+ document.body.classList.toggle('immersive',enabled);
+ document.getElementById('fullscreen').textContent=enabled?'✕ 退出沉浸閱讀':'⛶ 沉浸閱讀';
+ if(manual)userLeftImmersive=!enabled;
+ if(!enabled&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+}
+document.getElementById('fullscreen').onclick=()=>setImmersive(!document.body.classList.contains('immersive'),true);
+document.getElementById('leaveImmersive').onclick=()=>setImmersive(false,true);
+function adjustOrientation(){if(mobileLandscape.matches&&!userLeftImmersive)setImmersive(true);else if(!mobileLandscape.matches&&document.body.classList.contains('immersive')&&!userLeftImmersive)setImmersive(false)}
+mobileLandscape.addEventListener?.('change',()=>{userLeftImmersive=false;adjustOrientation()});
+window.addEventListener('orientationchange',()=>{userLeftImmersive=false;setTimeout(adjustOrientation,100)});
+adjustOrientation();
+
 show(1);
 </script></body></html>
